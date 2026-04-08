@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Latihan Mengetik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+    <h1>Typing Master Lite</h1>
+    
+    <div id="stats">
+        <span>Waktu: <b id="timer">60s</b></span> | 
+        <span>WPM: <b id="wpm">0</b></span> | 
+        <span>Akurasi: <b id="accuracy">100%</b></span>
+    </div>
+
+    <div id="text-display" class="quote-display"></div>
+    <textarea id="text-input" autofocus placeholder="Mulai mengetik..."></textarea>
+
+    <div id="result-screen" style="display: none; margin-top: 20px; padding: 20px; background: #e8f4fd; border-radius: 8px;">
+        <h2>Sesi Berakhir! 🎉</h2>
+        <p>Kecepatan: <span id="final-wpm">0</span> WPM</p>
+        <p>Akurasi: <span id="final-accuracy">0%</span></p>
+        <button onclick="location.reload()">Main Lagi</button>
+    </div>
+
+    <div class="controls">
+        <button id="reset-btn" onclick="location.reload()">Reset</button>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
