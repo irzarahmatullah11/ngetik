@@ -3,34 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Latihan Mengetik</title>
+    <title>Aplikasi Latihan Mengetik Estetik</title>
+    <!-- Font Modern: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="app-wrapper">
+        <!-- Header: Tanggal, Jam, dan Toggle Tema -->
+        <header class="top-header glass-panel">
+            <div class="datetime">
+                <div id="current-date">Memuat tanggal...</div>
+                <div id="current-time">00:00:00</div>
+            </div>
+            <button id="theme-toggle" class="glass-btn">🌙 Dark Mode</button>
+        </header>
 
-    <div class="container">
-    <h1>Typing Master Lite</h1>
-    
-    <div id="stats">
-        <span>Waktu: <b id="timer">60s</b></span> | 
-        <span>WPM: <b id="wpm">0</b></span> | 
-        <span>Akurasi: <b id="accuracy">100%</b></span>
+        <!-- Widget Jadwal Salat -->
+        <div class="prayer-times-container">
+            <h3>Jadwal Salat Terkini (Serang, Banten)</h3>
+            <div id="prayer-cards" class="prayer-cards">
+                <!-- Data API akan dimuat di sini -->
+                <div class="p-card glass-panel">Memuat...</div>
+            </div>
+        </div>
+
+        <!-- Area Utama Mengetik -->
+        <div class="container glass-panel">
+            <h1>Typing Master</h1>
+            
+            <div id="stats" class="stats-glass">
+                <span>Waktu: <b id="timer">60s</b></span> | 
+                <span>WPM: <b id="wpm">0</b></span> | 
+                <span>Akurasi: <b id="accuracy">100%</b></span>
+            </div>
+
+            <div id="text-display" class="quote-display"></div>
+            <textarea id="text-input" autofocus placeholder="Mulai mengetik di sini..."></textarea>
+
+            <div id="result-screen" class="glass-panel result-panel" style="display: none;">
+                <h2>Sesi Berakhir! 🎉</h2>
+                <p>Kecepatan: <span id="final-wpm">0</span> WPM</p>
+                <p>Akurasi: <span id="final-accuracy">0%</span></p>
+                <button class="glass-btn" onclick="location.reload()">Main Lagi</button>
+            </div>
+
+            <div class="controls">
+                <button id="reset-btn" class="glass-btn" onclick="location.reload()">Reset Sesi</button>
+            </div>
+        </div>
     </div>
-
-    <div id="text-display" class="quote-display"></div>
-    <textarea id="text-input" autofocus placeholder="Mulai mengetik..."></textarea>
-
-    <div id="result-screen" style="display: none; margin-top: 20px; padding: 20px; background: #e8f4fd; border-radius: 8px;">
-        <h2>Sesi Berakhir! 🎉</h2>
-        <p>Kecepatan: <span id="final-wpm">0</span> WPM</p>
-        <p>Akurasi: <span id="final-accuracy">0%</span></p>
-        <button onclick="location.reload()">Main Lagi</button>
-    </div>
-
-    <div class="controls">
-        <button id="reset-btn" onclick="location.reload()">Reset</button>
-    </div>
-</div>
     <script src="script.js"></script>
 </body>
 </html>
